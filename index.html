@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ПИОНЕР — Российский завод силовых машин</title>
+
+<style>
+  :root{
+    --max-width: 1200px;
+    --accent: #276fff;
+    --muted: #6b7280;
+    --bg: #ffffff;
+    --surface: #f6f7f9;
+    --card-shadow: 0 6px 20px rgba(16,24,40,0.06);
+    --radius: 8px;
+    --gap: 24px;
+    --container-padding: 28px;
+    font-size: 16px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#111827;
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+  }
+
+  .wrap{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding: 20px var(--container-padding);
+  }
+
+  header.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:18px 0;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .logo-box{
+    width:42px;
+    height:34px;
+    border:3px solid var(--accent);
+    border-radius:6px;
+    display:inline-grid;
+    place-items:center;
+    color:var(--accent);
+    font-weight:700;
+    font-size:18px;
+  }
+
+  .brand .title {
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.2px;
+  }
+
+  nav.primary{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  nav.primary a{
+    color:#374151;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    padding:6px 8px;
+  }
+  nav.primary a:hover{ color:var(--accent); }
+
+  .contacts{
+    text-align:right;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .contacts a{ color:var(--accent); text-decoration:none; font-weight:600; }
+
+  .hero{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:36px;
+    align-items:start;
+    margin-top:30px;
+  }
+
+  .hero .headline{
+    font-size:44px;
+    line-height:1.02;
+    margin:0 0 12px 0;
+    font-weight:800;
+    letter-spacing:-0.5px;
+  }
+  .hero .sub{
+    color:var(--muted);
+    max-width:520px;
+    margin-bottom:18px;
+    font-size:16px;
+  }
+
+  .hero .hero-image{
+    width:100%;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .hero .hero-image img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+  }
+
+  section{
+    margin-top:48px;
+  }
+  h2{
+    font-size:26px;
+    margin:0 0 18px 0;
+    font-weight:700;
+  }
+
+  .about-row{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:28px;
+    align-items:start;
+  }
+  .about-col p{ color:var(--muted); margin:0 0 12px 0; font-size:15px; }
+
+  .about-images{
+    display:flex;
+    gap:14px;
+    margin-top:18px;
+  }
+  .about-images .img{
+    flex:1;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .about-images img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .products{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:18px;
+    align-items:start;
+  }
+  .card{
+    background:var(--surface);
+    border-radius:10px;
+    padding:22px;
+    text-align:center;
+    box-shadow: var(--card-shadow);
+  }
+  .card img{ max-width:140px; width:100%; height:auto; display:block; margin:0 auto 12px; }
+  .card p{ margin:0; color:#111827; font-weight:600; }
+
+  /* --- Представительства и новости --- */
+  .news-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    margin-top:24px;
+  }
+  .news-card{
+    background:var(--surface);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--card-shadow);
+    display:flex;
+    flex-direction:column;
+  }
+  .news-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+  }
+  .news-content{padding:16px 18px;}
+  .news-text{margin:0 0 12px;color:#111827;font-weight:500;font-size:15px;}
+  .news-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .news-meta a{
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:600;
+  }
+
+  /* --- Нижний футер --- */
+  .footer-dark{
+    background:#1f2937;
+    color:#e5e7eb;
+    margin-top:64px;
+    padding:48px 0 16px;
+  }
+  .footer-wrap{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:0 var(--container-padding);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:36px;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .footer-brand .title{font-weight:700;font-size:18px;color:white;}
+  .footer-brand .subtitle{font-size:13px;color:#9ca3af;}
+  .footer-links{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+  }
+  .footer-links h4{
+    font-size:15px;
+    margin-bottom:10px;
+    color:white;
+  }
+  .footer-links a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    font-size:14px;
+    margin-bottom:6px;
+  }
+  .footer-links a:hover{color:var(--accent);}
+  .footer-bottom{
+    text-align:center;
+    font-size:14px;
+    color:#9ca3af;
+    margin-top:36px;
+  }
+
+  @media (max-width:880px){
+    .hero{ grid-template-columns: 1fr; }
+    .about-row{ grid-template-columns: 1fr; }
+    .products{ grid-template-columns: repeat(2, 1fr); }
+    .news-grid{ grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width:520px){
+    nav.primary{ display:none; }
+    .products, .news-grid{ grid-template-columns: 1fr; }
+    .hero .headline{ font-size:32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="header">
+    <div class="brand">
+      <div class="logo-box">П</div>
+      <div>
+        <div class="title">ПИОНЕР</div>
+        <div style="font-size:13px;color:var(--muted)">Российский завод силовых машин</div>
+      </div>
+    </div>
+
+    <nav class="primary">
+      <a href="#">Главная</a>
+      <a href="#">О предприятии</a>
+      <a href="#">Новости</a>
+      <a href="#">Продукция</a>
+      <a href="#">Услуги</a>
+      <a href="#">Поддержка</a>
+      <a href="#">География</a>
+      <a href="#">Контакты</a>
+    </nav>
+
+    <div class="contacts">
+      <div>По вопросам: <a href="mailto:pionerrr@sila.ru">pionerrr@sila.ru</a></div>
+      <div>Консультации: <a href="tel:+74954562421">+7 (495) 777-77-77</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1 class="headline">Российский завод<br>силовых машин</h1>
+        <p class="sub">Научно-производственное предприятие, занимающееся разработкой и производством силовых машин. Инжиниринг, испытания, автоматизация и масштабы поставок по России и за рубеж.</p>
+        <div style="margin-top:18px;">
+          <a href="#" style="display:inline-block;background:var(--accent);color:white;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;">Заказать звонок</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="hero-image.jpg" alt="Завод — панорама производства">
+      </div>
+    </section>
+
+    <section>
+      <h2>О предприятии</h2>
+      <div class="about-row">
+        <div class="about-col">
+          <p>За 20 лет работы завод сформировал мощную производственную и научно-техническую базу: испытательные лаборатории, образовательные и сервисные центры. Мы работаем с крупными промышленными интеграторами и системными заказчиками.</p>
+          <p>НПП «ПИОНЕР» предлагает комплексные решения для автоматизации технологических процессов, включает измерительные приборы, приводы и узлы, внесённые в госреестр СИ.</p>
+        </div>
+        <div>
+          <div class="about-images">
+            <div class="img"><img src="07f56ca7d18ead2ee6c79c17a6c8ab644adee0eb.jpg" alt="Сотрудник за оборудованием"></div>
+            <div class="img"><img src="" alt="6691efada6212f08926b799e43b8301f812dcf42.jpg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Продукция</h2>
+      <div class="products">
+        <div class="card"><img src="9176ed02b0c2cf10492d24eace55940bddb584b1.png" alt="ПИД-регуляторы"><p>ПИД-регуляторы КАМаЗ</p></div>
+        <div class="card"><img src="0b6f0f806d329f686be097ec46973bc31e92cb96.png" alt="Корректор расхода газа"><p>Корректор расхода газа</p></div>
+        <div class="card"><img src="226035cd72eb502f9e0916782de2d5643ac8a53c.png" alt="Калибратор давления"><p>Калибратор давления</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Представительства</h2>
+      <div style="text-align:center; margin-top:24px;">
+        <img src="Group 32.svg" alt="Карта России с представительствами ПИОНЕР" style="max-width:100%; height:auto; border-radius:8px; box-shadow: var(--card-shadow);">
+      </div>
+    </section>
+
+    <section>
+      <h2>Новости</h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <img src="6dc619742f3623d1a852375b9562dd79c0812ee8.jpg" alt="Производственный цех" />
+          <div class="news-content">
+            <p class="news-text">НПП «ПИОНЕР» подтвердило свои компетенции в области конструирования и изготовления...</p>
+            <div class="news-meta">
+              <a href="#">Читать далее</a>
+              <span>20.07.2020</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <img src="70dd8a2144f16eff2cc71d14a75f82ab98080512.jpg" alt="Сверло в процессе работы" />
+          <div class="news-content">
+            <p class="news-text">Подразделение коллеги регионального представительства «ПИОНЕР» с поздравлением!</p>
+            <div class="news-meta">
+              <a href="#">Читать далее</a>
+              <span>18.07.2020</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <img src="a116375c30b6de640946544f8875b1927d594d53.jpg" alt="Работник на производстве" />
+          <div class="news-content">
+            <p class="news-text">Перенос сроков проведения запланированных работ в 2020 году.</p>
+            <div class="news-meta">
+              <a href="#">Читать далее</a>
+              <span>29.06.2020</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-dark">
+    <div class="footer-wrap">
+      <div class="footer-brand">
+        <div class="logo-box">П</div>
+        <div>
+          <div class="title">ПИОНЕР</div>
+          <div class="subtitle">Российский завод силовых машин</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Компания</h4>
+          <a href="#">О предприятии</a>
+          <a href="#">Новости</a>
+          <a href="#">Продукция</a>
+          <a href="#">Услуги</a>
+        </div>
+        <div>
+          <h4>Информация</h4>
+          <a href="#">Поддержка</a>
+          <a href="#">География поставок</a>
+          <a href="#">Контакты</a>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <a href="mailto:pionerrr@sila.ru">pionerrr@sila.ru</a>
+          <a href="tel:+74954562421">+7 (495) 777-77-77</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> НПП «ПИОНЕР». Все права защищены.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
